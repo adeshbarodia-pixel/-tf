@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Turf Booking</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{css/style.css}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#" th:href="@{/}">Turf Booking</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" th:href="@{/}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">User Dashboard</a>
+                    </li>
+                </ul>
+                <!-- Dropdown for Login/Register -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Account
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">Login</a></li>
+                            <li><a class="dropdown-item" href="#">Register</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <h1>About Us</h1>
+        <p>Welcome to Turf Booking, your go-to platform for booking sports turfs and fields in just a few clicks! We aim to make the process of booking sports venues seamless and convenient for both casual and professional players.</p>
+        
+        <section class="mt-4">
+            <h2>Our Mission</h2>
+            <p>Our mission is to revolutionize the way sports enthusiasts and organizations book their fields, offering an easy-to-use platform that guarantees availability, convenience, and transparent pricing. We strive to make playing and organizing sports simpler and more accessible for everyone.</p>
+        </section>
+
+        <section class="mt-4">
+            <h2>What We Offer</h2>
+            <ul>
+                <li><strong>Easy Turf Booking:</strong> Book sports turfs, fields, or courts for various sports like football, cricket, and more.</li>
+                <li><strong>Real-Time Availability:</strong> Check real-time availability of venues and book your slot instantly.</li>
+                <li><strong>Flexible Payments:</strong> Choose from a variety of payment methods to confirm your booking.</li>
+                <li><strong>Event Management:</strong> Organize tournaments or special events with our easy-to-manage booking system.</li>
+                <li><strong>24/7 Access:</strong> Book your favorite venue at any time of the day from your desktop or mobile device.</li>
+            </ul>
+        </section>
+
+        <section class="mt-4">
+            <h2>Our Story</h2>
+            <p>We started as a group of sports enthusiasts who faced the challenge of finding and booking venues for regular games. With the lack of a unified platform for venue management, we built Turf Booking to simplify this process for others. Since our inception, we’ve grown into a community of players, venue owners, and sports lovers who trust us for their bookings.</p>
+        </section>
+
+        <section class="mt-4">
+            <h2>Contact Us</h2>
+            <p>If you have any questions or would like to know more about our services, feel free to <a href="#" th:href="@{/contact}">contact us</a>.</p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-5">
+        <p>&copy; 2024 Turf Booking. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

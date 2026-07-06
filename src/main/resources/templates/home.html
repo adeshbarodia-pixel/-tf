@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Turf Booking</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            font-family: 'Arial', sans-serif;
+            color: #fff;
+            margin: 0;
+        }
+        .navbar {
+            background-color: #fff;
+            padding: 10px 30px;
+        }
+        .navbar-brand {
+            color: #6a11cb !important;
+            font-weight: bold;
+        }
+        .nav-link {
+            color: #333 !important;
+            font-size: 18px;
+        }
+        .nav-link:hover {
+            color: #2575fc !important;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            margin: 50px 0;
+        }
+        .welcome-section h2 {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .welcome-section p {
+            font-size: 18px;
+            color: #fff;
+        }
+
+        /* Sports Cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card-img-top {
+            border-radius: 10px 10px 0 0;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        .card-text {
+            font-size: 16px;
+            color: #666;
+        }
+        .btn-primary {
+            background-color: #6a11cb;
+            border: none;
+            color: white;
+            font-size: 18px;
+            padding: 12px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+        .btn-primary:hover {
+            background-color: #2575fc;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #fff;
+            color: #333;
+            padding: 20px 0;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 767px) {
+            .card {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <a class="navbar-brand" th:href="@{/}">Turf Booking</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/contact}">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/my-bookings}">My Bookings</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/logout}">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <h2>Welcome to the Turf Booking Dashboard!</h2>
+        <p>Select your sport and book a turf easily.</p>
+    </div>
+
+    <!-- Sports Booking Section -->
+    <div class="container mt-5">
+        <div class="row">
+            <!-- Cricket -->
+            <div class="col-md-4">
+                <div class="card">
+                    <img th:src="@{/img/cricket.jpeg}" alt="Cricket" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Cricket</h5>
+                        <p class="card-text">Location: Stadium 1</p>
+                        <a th:href="@{/book-turf(game='cricket', location='Stadium1')}" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Soccer -->
+            <div class="col-md-4">
+                <div class="card">
+                    <img th:src="@{/img/soccer.jpg}" alt="Soccer" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Soccer</h5>
+                        <p class="card-text">Location: Stadium 2</p>
+                        <a th:href="@{/book-turf(game='soccer', location='Stadium2')}" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Hockey -->
+            <div class="col-md-4">
+                <div class="card">
+                    <img th:src="@{/img/hockey.jpg}" alt="Hockey" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Hockey</h5>
+                        <p class="card-text">Location: Stadium 3</p>
+                        <a th:href="@{/book-turf(game='hockey', location='Stadium3')}" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Turf Booking. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

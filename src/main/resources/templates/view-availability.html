@@ -1,0 +1,17 @@
+<h1>All Turf Bookings</h1>
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Duration</th>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+    <tr th:each="booking : ${bookings}">
+        <td th:text="${booking.date}"></td>
+        <td th:text="${booking.time}"></td>
+        <td th:text="${booking.duration}"></td>
+        <td th:text="${booking.name}"></td>
+        <td th:text="${booking.email}"></td>
+    </tr>
+</table>

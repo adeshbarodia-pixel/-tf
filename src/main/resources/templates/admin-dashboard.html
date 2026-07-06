@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f4f9;
+            font-family: 'Roboto', sans-serif;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .table {
+            margin-top: 20px;
+        }
+        .btn-danger {
+            background-color: #e74c3c;
+            border-color: #c0392b;
+        }
+        .btn-danger:hover {
+            background-color: #c0392b;
+            border-color: #e74c3c;
+        }
+        .btn-success {
+            background-color: #28a745;
+            border-color: #218838;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Admin Dashboard</h2>
+
+        <h4>All Bookings</h4>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Sport</th>
+                    <th>Date</th>
+                    <th>Time Slot</th>
+                    <th>Participants</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Loop through the bookings data passed from the controller -->
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.id}"></td>
+                    <td th:text="${booking.sport}"></td>
+                    <td th:text="${booking.date}"></td>
+                    <td th:text="${booking.timeSlot}"></td>
+                    <td th:text="${booking.participants}"></td>
+                    <td th:text="${booking.totalPrice}"></td>
+                    <td th:text="${booking.status}"></td>
+                    <td>
+                        <!-- Accept or Deny Buttons -->
+                        <form th:action="@{/admin/accept/{id}(id=${booking.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-success btn-sm" th:disabled="${booking.status != 'PENDING'}">Accept</button>
+                        </form>
+                        <form th:action="@{/admin/deny/{id}(id=${booking.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm" th:disabled="${booking.status != 'PENDING'}">Deny</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

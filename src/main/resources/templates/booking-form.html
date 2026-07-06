@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf Booking Form</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Add your custom styles here */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Turf Booking Form</h2>
+        <form id="bookingForm" method="POST" action="/submit-booking">
+            <div class="form-group">
+                <label for="sport">Select Sport</label>
+                <select class="form-control" id="sport" name="sport" onchange="calculatePrice()" required>
+                    <option value="cricket">Cricket</option>
+                    <option value="soccer">Soccer</option>
+                    <option value="hockey">Hockey</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" class="form-control" id="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="timeSlot">Time Slot</label>
+                <select class="form-control" id="timeSlot" name="timeSlot" required>
+                    <option value="morning">Morning (9 AM - 12 PM)</option>
+                    <option value="afternoon">Afternoon (1 PM - 4 PM)</option>
+                    <option value="evening">Evening (5 PM - 8 PM)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="participants">Number of Participants</label>
+                <input type="number" class="form-control" id="participants" name="participants" min="1" onchange="calculatePrice()" required>
+            </div>
+
+            <div class="form-group">
+                <label for="totalPrice">Total Price (₹)</label>
+                <input type="text" class="form-control" id="totalPrice" name="totalPrice" readonly>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Book Turf
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Minimum date
+        document.getElementById("date").setAttribute("min", new Date().toISOString().split("T")[0]);
+
+        // Calculate price
+        function calculatePrice() {
+            const sport = document.getElementById("sport").value;
+            const participants = parseInt(document.getElementById("participants").value) || 0;
+            const prices = { cricket: 250, soccer: 500, hockey: 300 };
+            const totalPrice = prices[sport] * participants;
+            document.getElementById("totalPrice").value = totalPrice ? "₹" + totalPrice : "";
+        }
+    </script>
+</body>
+</html>

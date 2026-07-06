@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        table {
+            margin-top: 20px;
+        }
+
+        .btn-cancel {
+            background-color: #ff4d4d;
+            border-color: #ff1a1a;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #ff1a1a;
+            border-color: #e60000;
+        }
+
+        .section-title {
+            margin-top: 40px;
+            font-size: 1.5rem;
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>My Bookings</h2>
+
+        <!-- Current Bookings Section -->
+        <h4 class="section-title">Current Bookings</h4>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Sport</th>
+                    <th>Date</th>
+                    <th>Time Slot</th>
+                    <th>Participants</th>
+                    <th>Total Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Loop through currentBookings -->
+                <tr th:each="booking : ${currentBooking}">
+                    <td th:text="${booking.sport}"></td>
+                    <td th:text="${booking.date}"></td>
+                    <td th:text="${booking.timeSlot}"></td>
+                    <td th:text="${booking.participants}"></td>
+                    <td th:text="${booking.totalPrice}"></td>
+                    <td>
+                        <form th:action="@{/cancel/{id}(id=${booking.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-cancel btn-sm">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Past Bookings Section -->
+        <h4 class="section-title">Past Bookings</h4>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Sport</th>
+                    <th>Date</th>
+                    <th>Time Slot</th>
+                    <th>Participants</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Loop through pastBookings -->
+                <tr th:each="booking : ${pastBooking}">
+                    <td th:text="${booking.sport}"></td>
+                    <td th:text="${booking.date}"></td>
+                    <td th:text="${booking.timeSlot}"></td>
+                    <td th:text="${booking.participants}"></td>
+                    <td th:text="${booking.totalPrice}"></td>
+                    <td th:text="${booking.status}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

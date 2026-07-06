@@ -1,0 +1,108 @@
+
+		/* General Page Styling */
+		body {
+		    font-family: Arial, sans-serif;
+		    background-color: rgb(64, 0, 64);
+		    margin: 0;
+		    padding: 0;
+		}
+
+		/* Navbar Styling */
+		.navbar {
+		    background-color: #007bff; /* Blue background */
+		}
+
+		.navbar-brand, .nav-link {
+		    color: rgb(0, 0, 0) !important;
+		}
+
+		.nav-link:hover {
+		    color: #dfe6f7 !important;
+		}
+
+		.navbar-toggler {
+		    border: none;
+		}
+
+		/* Dropdown Menu Styling */
+		.dropdown-menu {
+		    background-color: #007bff;
+		}
+
+		.dropdown-item {
+		    color: rgb(0, 0, 0);
+		}
+
+		.dropdown-item:hover {
+		    background-color: #0056b3;
+		}
+
+		/* Header (Dashboard Title) */
+		h1 {
+		    color: #333;
+		    text-align: center;
+		    margin-top: 20px;
+		}
+
+		/* Section Headings */
+		h2 {
+		    color: #0056b3;
+		    border-bottom: 2px solid #0056b3;
+		    padding-bottom: 5px;
+		    margin-top: 40px;
+		}
+
+		/* List Styling for Bookings */
+		ul {
+		    list-style: none;
+		    padding-left: 0;
+		}
+
+		ul li {
+		    background-color: white;
+		    padding: 10px;
+		    margin-bottom: 10px;
+		    border: 1px solid #ddd;
+		    border-radius: 5px;
+		    color: #333;
+		    transition: background-color 0.3s ease;
+		}
+
+		ul li:hover {
+		    background-color: #f0f8ff;
+		}
+
+		/* Button Styling */
+		button {
+		    background-color: #007bff;
+		    color: white;
+		    border: none;
+		    padding: 10px 20px;
+		    font-size: 16px;
+		    cursor: pointer;
+		    border-radius: 5px;
+		}
+
+		button:hover {
+		    background-color: #0056b3;
+		}
+
+		/* Container Styling */
+		.container {
+		    max-width: 1200px;
+		    margin: auto;
+		    padding: 20px;
+		}
+
+		/* Footer Styling */
+		footer {
+		    background-color: #333;
+		    color: white;
+		    text-align: center;
+		    padding: 10px;
+		    position: fixed;
+		    bottom: 0;
+		    width: 100%;
+		}
+
+	

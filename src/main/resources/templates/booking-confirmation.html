@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Add your custom styles here */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center">Booking Confirmation</h2>
+        <div class="bill-summary">
+            <p><strong>Sport:</strong> <span th:text="${booking.sport}"></span></p>
+            <p><strong>Date:</strong> <span th:text="${booking.date}"></span></p>
+            <p><strong>Time Slot:</strong> <span th:text="${booking.timeSlot}"></span></p>
+            <p><strong>Participants:</strong> <span th:text="${booking.participants}"></span></p>
+            <p><strong>Total Price:</strong> ₹<span th:text="${booking.totalPrice}"></span></p>
+            <p><strong>Status:</strong> <span th:text="${booking.status}"></span></p>
+        </div>
+    </div>
+</body>
+</html>
